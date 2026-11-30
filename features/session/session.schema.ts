@@ -37,9 +37,8 @@ export const sessionSchema = z.object({
 
   endTime: timeSchema,
 
-  chairperson: z
-    .array(objectIdSchema)
-    .min(1, "Select at least one chairperson."),
+  // Optional chairperson selection
+  chairperson: z.array(objectIdSchema).default([]),
 });
 
 export type SessionFormValues = z.infer<typeof sessionSchema>;

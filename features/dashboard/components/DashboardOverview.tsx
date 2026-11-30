@@ -791,7 +791,7 @@ export default function DashboardOverview({ data, onRefresh, isRefreshing, refre
             description={`${schedule.today} today, ${schedule.upcoming} upcoming`}
             icon={CalendarDays}
             tone="sky"
-            href="/sessions"
+            href="/admin/sessions"
           />
           <StatCard
             title="Total topics"
@@ -799,7 +799,7 @@ export default function DashboardOverview({ data, onRefresh, isRefreshing, refre
             description={`${topicCount("Talk")} talks, ${topicCount("Debate")} debates, ${topicCount("Panel Discussion")} panels`}
             icon={Layers3}
             tone="violet"
-            href="/topics"
+            href="/admin/topics"
           />
           <StatCard
             title="Faculty"
@@ -807,7 +807,7 @@ export default function DashboardOverview({ data, onRefresh, isRefreshing, refre
             description={`${metrics.uniquePeople} placed on the agenda`}
             icon={GraduationCap}
             tone="amber"
-            href="/faculty"
+            href="/admin/faculty"
           />
           <StatCard
             title="Halls"
@@ -815,7 +815,7 @@ export default function DashboardOverview({ data, onRefresh, isRefreshing, refre
             description={`${statusOverview.halls.active} active, ${metrics.halls.length} in use`}
             icon={Building2}
             tone="emerald"
-            href="/halls"
+            href="/admin/halls"
           />
           <StatCard
             title="Tracks"
@@ -823,7 +823,7 @@ export default function DashboardOverview({ data, onRefresh, isRefreshing, refre
             description={`${statusOverview.tracks.active} active, ${metrics.tracks.length} in use`}
             icon={AudioLines}
             tone="orange"
-            href="/tracks"
+            href="/admin/tracks"
           />
         </div>
 

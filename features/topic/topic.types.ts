@@ -1,5 +1,5 @@
 
-export type TopicType = "Talk" | "Debate" | "Panel Discussion";
+export type TopicType = "Talk" | "Debate" | "Panel Discussion" |"E Poster Presentation" |"Oral Presentation";
 
 export interface TopicFaculty {
   _id: string;

@@ -14,6 +14,8 @@ export const TOPIC_TYPES: TopicType[] = [
   "Talk",
   "Debate",
   "Panel Discussion",
+  "E Poster Presentation",
+  "Oral Presentation",
 ];
 
 export const TOPIC_FORM_DEFAULTS: TopicFormValues = {
