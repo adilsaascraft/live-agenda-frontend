@@ -30,6 +30,12 @@ export const topicSchema = z.object({
   moderatorId: z.array(z.string()),
   panelistId: z.array(z.string()),
   expertPanelistId: z.array(z.string()),
+
+  //added 4 new fields 
+  debaters: z.array(z.string()),
+  presentingCase: z.array(z.string()),
+  discussants: z.array(z.string()),
+  expertUserComments: z.array(z.string()),
 });
 
 export type TopicFormValues = z.infer<typeof topicSchema>;

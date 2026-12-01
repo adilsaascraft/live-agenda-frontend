@@ -14,7 +14,7 @@ import {
   Tag,
   UserRound,
 } from "lucide-react";
-
+import DOMPurify from "dompurify";
 import { formatDate, formatNow } from "@/features/dashboard/dashboard.utils";
 import { colors, gradients } from "@/lib/constants/colors";
 
@@ -475,12 +475,20 @@ function PrintableTopic({
       )}
 
       {/* Topic title stays on the card surface; no separate title background. */}
-      <div className="pa-topic-title-row">
-        <span className="pa-topic-title-icon">
-          <FileText size={15} />
-        </span>
-        <h3 className="pa-topic-title">{topic.name}</h3>
-      </div>
+<div className="pa-topic-title-row">
+  <span className="pa-topic-title-icon">
+    <FileText size={15} />
+  </span>
+
+  <h3
+    className="pa-topic-title topic-rich-content min-w-0 flex-1"
+    dangerouslySetInnerHTML={{
+      __html: DOMPurify.sanitize(topic.name, {
+        USE_PROFILES: { html: true },
+      }),
+    }}
+  />
+</div>
 
       <p className="pa-topic-time">
         <Clock size={13} style={{ color: colors.amber[700] }} />

@@ -13,10 +13,11 @@ import {
   Clock3,
   MapPin,
   Layers3,
+  Plus,
+  Trash2,
 } from "lucide-react";
-import { Textarea } from "@/components/ui/textarea";
 import { formatDateOnly } from "@/lib/formatIndianDate";
-
+import RichTextEditor from '@/components/RichTextEditor';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -65,32 +66,65 @@ type FacultyField =
   | "facultyId"
   | "moderatorId"
   | "panelistId"
-  | "expertPanelistId";
+  | "expertPanelistId"
+  | "debaters"
+  | "presentingCase"
+  | "discussants"
+  | "expertUserComments";
 
 const FACULTY_FIELDS: {
   name: FacultyField;
   label: string;
+  addLabel: string;
   description: string;
 }[] = [
   {
     name: "facultyId",
     label: "Faculty",
+    addLabel: "Add Faculty",
     description: "Assign faculty members to this topic.",
   },
   {
     name: "moderatorId",
     label: "Moderators",
+    addLabel: "Add Moderator",
     description: "Select moderators for this topic.",
   },
   {
     name: "panelistId",
     label: "Panelists",
+    addLabel: "Add Panelist",
     description: "Select panel members for this topic.",
   },
   {
     name: "expertPanelistId",
     label: "Expert Panelists",
+    addLabel: "Add Expert Panelist",
     description: "Select expert panel members.",
+  },
+  {
+    name: "debaters",
+    label: "Debaters",
+    addLabel: "Add Debater",
+    description: "Select debaters for this topic.",
+  },
+  {
+    name: "presentingCase",
+    label: "Presenting Case",
+    addLabel: "Add Presenting Case",
+    description: "Select members presenting the case.",
+  },
+  {
+    name: "discussants",
+    label: "Discussants",
+    addLabel: "Add Discussant",
+    description: "Select discussants for this topic.",
+  },
+  {
+    name: "expertUserComments",
+    label: "Expert User Comments",
+    addLabel: "Add Expert User Comments",
+    description: "Select experts providing comments.",
   },
 ];
 
@@ -119,6 +153,7 @@ function FacultyAssignmentCard({
   faculties,
   value,
   onChange,
+  onRemove,
   disabled,
 }: {
   label: string;
@@ -126,6 +161,7 @@ function FacultyAssignmentCard({
   faculties: TopicFaculty[];
   value: string[];
   onChange: (value: string[]) => void;
+  onRemove: () => void;
   disabled: boolean;
 }) {
   const [search, setSearch] = useState("");
@@ -165,9 +201,24 @@ function FacultyAssignmentCard({
           </p>
         </div>
 
-        <span className="rounded-full border bg-muted px-2.5 py-1 text-xs font-semibold">
-          {value.length} selected
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border bg-muted px-2.5 py-1 text-xs font-semibold">
+            {value.length} selected
+          </span>
+
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+            onClick={onRemove}
+            disabled={disabled}
+            aria-label={`Remove ${label}`}
+            title={`Remove ${label}`}
+          >
+            <Trash2 className="size-4" />
+          </Button>
+        </div>
       </div>
 
       {/* Search */}
@@ -293,6 +344,9 @@ export function TopicForm({
     defaultValues: TOPIC_FORM_DEFAULTS,
   });
 
+  // Only the assignment groups the user added (or that already have data)
+  const [activeFields, setActiveFields] = useState<FacultyField[]>([]);
+
   useEffect(() => {
     form.reset({
       sessionId: topic ? getSessionId(topic.sessionId) : "",
@@ -304,8 +358,32 @@ export function TopicForm({
       moderatorId: topic ? getIds(topic.moderatorId) : [],
       panelistId: topic ? getIds(topic.panelistId) : [],
       expertPanelistId: topic ? getIds(topic.expertPanelistId) : [],
+      debaters: topic ? getIds(topic.debaters) : [],
+      presentingCase: topic ? getIds(topic.presentingCase) : [],
+      discussants: topic ? getIds(topic.discussants) : [],
+      expertUserComments: topic ? getIds(topic.expertUserComments) : [],
     });
+
+    // When editing, show only the groups that already have members
+    setActiveFields(
+      topic
+        ? FACULTY_FIELDS.filter(
+            (item) => getIds(topic[item.name]).length > 0,
+          ).map((item) => item.name)
+        : [],
+    );
   }, [topic, form]);
+
+  const addField = (name: FacultyField) => {
+    setActiveFields((prev) =>
+      prev.includes(name) ? prev : [...prev, name],
+    );
+  };
+
+  const removeField = (name: FacultyField) => {
+    form.setValue(name, [], { shouldDirty: true });
+    setActiveFields((prev) => prev.filter((item) => item !== name));
+  };
 
   const handleFormSubmit = async (values: TopicFormValues) => {
     await onSubmit({
@@ -317,6 +395,10 @@ export function TopicForm({
       moderatorId: values.moderatorId ?? [],
       panelistId: values.panelistId ?? [],
       expertPanelistId: values.expertPanelistId ?? [],
+      debaters: values.debaters ?? [],
+      presentingCase: values.presentingCase ?? [],
+      discussants: values.discussants ?? [],
+      expertUserComments: values.expertUserComments ?? [],
     });
   };
 
@@ -455,7 +537,27 @@ export function TopicForm({
 />
 
 
-          <FormField
+        {/* Topic Name (Rich Text Editor) */}
+            <FormField
+              control={form.control}
+              name="topicName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Topic Name *</FormLabel>
+                  <FormControl>
+                    <RichTextEditor
+                      value={field.value || ''}
+                      onChange={field.onChange}
+                      placeholder="Write Topic Name ..."
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />  
+          
+          
+          {/* <FormField
   control={form.control}
   name="topicName"
   render={({ field }) => (
@@ -477,7 +579,7 @@ export function TopicForm({
       <FormMessage />
     </FormItem>
   )}
-/>
+/> */}
 
           {/* ----------------------------------------------------------------- */}
                   {/* Start Time and End Time                                          */}
@@ -594,27 +696,64 @@ export function TopicForm({
             </p>
           </div>
 
-          <div className="grid gap-4">
-            {FACULTY_FIELDS.map((item) => (
-              <FormField
-                key={item.name}
-                control={form.control}
-                name={item.name}
-                render={({ field }) => (
-                  <FormItem>
-                    <FacultyAssignmentCard
-                      label={item.label}
-                      description={item.description}
-                      faculties={faculties}
-                      value={field.value ?? []}
-                      onChange={field.onChange}
-                      disabled={isPending || isLoadingOptions}
-                    />
-                  </FormItem>
-                )}
-              />
-            ))}
+          {/* Add buttons (4 per row) */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {FACULTY_FIELDS.map((item) => {
+              const isActive = activeFields.includes(item.name);
+
+              return (
+                <Button
+                  key={item.name}
+                  type="button"
+                  variant="outline"
+                  onClick={() => addField(item.name)}
+                  disabled={isActive || isPending || isLoadingOptions}
+                  className="h-10 justify-center gap-1.5 px-2 text-xs font-semibold"
+                >
+                  {isActive ? (
+                    <Check className="size-4 shrink-0 text-primary" />
+                  ) : (
+                    <Plus className="size-4 shrink-0" />
+                  )}
+                  <span className="truncate">{item.addLabel}</span>
+                </Button>
+              );
+            })}
           </div>
+
+          {/* Render only the groups that were added */}
+          {activeFields.length > 0 && (
+            <div className="grid gap-4">
+              {activeFields.map((name) => {
+                const item = FACULTY_FIELDS.find(
+                  (entry) => entry.name === name,
+                );
+
+                if (!item) return null;
+
+                return (
+                  <FormField
+                    key={item.name}
+                    control={form.control}
+                    name={item.name}
+                    render={({ field }) => (
+                      <FormItem>
+                        <FacultyAssignmentCard
+                          label={item.label}
+                          description={item.description}
+                          faculties={faculties}
+                          value={field.value ?? []}
+                          onChange={field.onChange}
+                          onRemove={() => removeField(item.name)}
+                          disabled={isPending || isLoadingOptions}
+                        />
+                      </FormItem>
+                    )}
+                  />
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* Actions */}

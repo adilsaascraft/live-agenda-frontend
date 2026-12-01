@@ -13,7 +13,7 @@ import {
   Trash2,
   UserRound,
 } from "lucide-react";
-
+import DOMPurify from "dompurify";
 import { WhatsAppIcon } from "@/features/agenda/components/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import {
@@ -275,9 +275,14 @@ function FavoriteCard({
                 Topic
               </p>
 
-              <h3 className="text-sm font-bold leading-snug text-foreground">
-                {topic.name}
-              </h3>
+             <h3
+  className="topic-rich-content min-w-0 text-sm font-bold leading-snug text-foreground"
+  dangerouslySetInnerHTML={{
+    __html: DOMPurify.sanitize(topic.name, {
+      USE_PROFILES: { html: true },
+    }),
+  }}
+/>
             </div>
           </div>
 

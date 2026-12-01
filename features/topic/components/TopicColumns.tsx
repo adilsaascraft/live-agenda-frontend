@@ -11,7 +11,7 @@ import {
   Trash2,
   FileText,
 } from "lucide-react";
-
+import DOMPurify from "dompurify";
 import { RowActionsDropdown } from "@/components/common/row-actions-dropdown";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
@@ -137,15 +137,23 @@ export function createTopicColumns({
         <div className="flex min-w-0 items-start gap-2">
           <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground md:hidden" />
 
-          <div className="min-w-0">
-            <p className="font-semibold">
-              {row.original.topicName || "Untitled topic"}
-            </p>
+         <div className="min-w-0">
+  <div
+    className="topic-rich-content font-semibold"
+    dangerouslySetInnerHTML={{
+      __html: DOMPurify.sanitize(
+        row.original.topicName || "Untitled topic",
+        {
+          USE_PROFILES: { html: true },
+        },
+      ),
+    }}
+  />
 
-            <p className="mt-1 text-xs text-muted-foreground">
-              {row.original.topicType || "—"}
-            </p>
-          </div>
+  <p className="mt-1 text-xs text-muted-foreground">
+    {row.original.topicType || "—"}
+  </p>
+</div>
         </div>
       ),
     },
@@ -248,6 +256,66 @@ export function createTopicColumns({
       enableSorting: false,
       cell: ({ row }) => (
         <AssignmentCell faculty={row.original.expertPanelistId} />
+      ),
+    },
+
+    // Debaters
+    {
+      id: "debaters",
+      header: () => (
+        <AssignmentHeader>Debaters</AssignmentHeader>
+      ),
+      size: 220,
+      minSize: 170,
+      maxSize: 300,
+      enableSorting: false,
+      cell: ({ row }) => (
+        <AssignmentCell faculty={row.original.debaters} />
+      ),
+    },
+
+    // Presenting Case
+    {
+      id: "presentingCase",
+      header: () => (
+        <AssignmentHeader>Presenting Case</AssignmentHeader>
+      ),
+      size: 220,
+      minSize: 170,
+      maxSize: 300,
+      enableSorting: false,
+      cell: ({ row }) => (
+        <AssignmentCell faculty={row.original.presentingCase} />
+      ),
+    },
+
+    // Discussants
+    {
+      id: "discussants",
+      header: () => (
+        <AssignmentHeader>Discussants</AssignmentHeader>
+      ),
+      size: 220,
+      minSize: 170,
+      maxSize: 300,
+      enableSorting: false,
+      cell: ({ row }) => (
+        <AssignmentCell faculty={row.original.discussants} />
+      ),
+    },
+
+    // Expert User Comments
+    {
+      id: "expertUserComments",
+      header: () => (
+        <AssignmentHeader>Expert User Comments</AssignmentHeader>
+      ),
+      size: 220,
+      minSize: 170,
+      maxSize: 300,
+      enableSorting: false,
+      cell: ({ row }) => (
+        <AssignmentCell faculty={row.original.expertUserComments} />
       ),
     },
 

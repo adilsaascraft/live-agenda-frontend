@@ -28,6 +28,10 @@ export const TOPIC_FORM_DEFAULTS: TopicFormValues = {
   moderatorId: [],
   panelistId: [],
   expertPanelistId: [],
+  debaters: [],
+  presentingCase: [],
+  discussants: [],
+  expertUserComments: [],
 };
 
 export const TOPIC_SORT_OPTIONS = [

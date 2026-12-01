@@ -44,6 +44,10 @@ export interface Topic {
   moderatorId: TopicReference<TopicFaculty>[];
   panelistId: TopicReference<TopicFaculty>[];
   expertPanelistId: TopicReference<TopicFaculty>[];
+  debaters: TopicReference<TopicFaculty>[];
+  presentingCase: TopicReference<TopicFaculty>[];
+  discussants: TopicReference<TopicFaculty>[];
+  expertUserComments: TopicReference<TopicFaculty>[];
   createdAt: string;
   updatedAt: string;
 }
@@ -58,6 +62,10 @@ export interface TopicPayload {
   moderatorId: string[];
   panelistId: string[];
   expertPanelistId: string[];
+  debaters: string[];
+  presentingCase: string[];
+  discussants: string[];
+  expertUserComments: string[];
 }
 
 export type CreateTopicPayload = TopicPayload;
@@ -125,4 +133,8 @@ export interface TopicFormValues {
   moderatorId: string[];
   panelistId: string[];
   expertPanelistId: string[];
+  debaters: string[];
+  presentingCase: string[];
+  discussants: string[];
+  expertUserComments: string[];
 }

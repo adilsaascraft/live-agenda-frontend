@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Clock, FileText, Tag } from "lucide-react";
 import { SearchHighlightText } from "./SearchHighlightText";
 import { colors } from "@/lib/constants/colors";
-
+import DOMPurify from "dompurify";
 import type { AgendaTopic } from "../types/agenda.types";
 import { getTopicElementId } from "../utils/agenda.utils";
 import { formatTimeRange } from "../utils/format.utils";
@@ -66,6 +66,9 @@ const DEFAULT_TOPIC_TYPE_STYLE = {
   color: colors.slate[700],
 };
 
+
+
+
 export const TopicCard = memo(function TopicCard({
   topic,
   topicIndex,
@@ -88,6 +91,10 @@ export const TopicCard = memo(function TopicCard({
 
   const accentColor =
     TOPIC_ACCENT_COLORS[topicIndex % TOPIC_ACCENT_COLORS.length];
+
+  const sanitizedTopicName = DOMPurify.sanitize(topic.name, {
+  USE_PROFILES: { html: true },
+});  
 
   return (
     <motion.article
@@ -150,7 +157,23 @@ export const TopicCard = memo(function TopicCard({
       </div>
 
       {/* Topic title */}
-      <h4
+
+      {/* Topic title */}
+<div className="mt-2.5 flex items-start gap-2">
+  <FileText
+    className="mt-0.5 size-5 shrink-0 text-zinc-500"
+    aria-hidden="true"
+  />
+
+  <div
+    className="topic-rich-content min-w-0 flex-1 text-base font-bold leading-snug tracking-tight sm:text-lg"
+    style={{ color: colors.navy[900] }}
+    dangerouslySetInnerHTML={{
+      __html: sanitizedTopicName,
+    }}
+  />
+</div>
+      {/* <h4
         className="mt-2.5 flex items-start gap-2 text-base font-bold leading-snug tracking-tight sm:text-lg"
         style={{ color: colors.navy[900] }}
       >
@@ -158,7 +181,7 @@ export const TopicCard = memo(function TopicCard({
         <span>
           <SearchHighlightText text={topic.name} />
         </span>
-      </h4>
+      </h4> */}
 
       {/* Topic time */}
       <div

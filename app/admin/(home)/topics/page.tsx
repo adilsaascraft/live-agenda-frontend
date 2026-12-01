@@ -178,6 +178,10 @@ export default function TopicsPage() {
       moderatorId: values.moderatorId ?? [],
       panelistId: values.panelistId ?? [],
       expertPanelistId: values.expertPanelistId ?? [],
+      debaters: values.debaters ?? [],
+      presentingCase: values.presentingCase ?? [],
+      discussants: values.discussants ?? [],
+      expertUserComments: values.expertUserComments ?? [],
     };
 
     try {
