@@ -400,7 +400,7 @@ if (!model) {
           >
     
             {/* Share Full Agenda */}
-<motion.button
+{/* <motion.button
   type="button"
   whileHover={{ y: -3, scale: 1.02 }}
   whileTap={{ scale: 0.97 }}
@@ -415,10 +415,10 @@ if (!model) {
   </span>
 
   <span>Share Full Agenda</span>
-</motion.button>
+</motion.button> */}
 
             {/* My Saved Agenda */}
-<motion.button
+{/* <motion.button
   type="button"
   whileHover={{ y: -3, scale: 1.02 }}
   whileTap={{ scale: 0.97 }}
@@ -449,7 +449,7 @@ if (!model) {
   >
     {favoriteCount}
   </motion.span>
-</motion.button>
+</motion.button> */}
           </motion.div>
 
 

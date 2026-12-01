@@ -122,7 +122,7 @@ const AgendaFloatingNavigation = memo(
       <div className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
 
         {/* My Saved Agenda */}
-        <button
+        {/* <button
           type="button"
           onClick={onOpenMyAgenda}
           aria-label="Open my saved agenda"
@@ -139,7 +139,7 @@ const AgendaFloatingNavigation = memo(
         >
           <Bookmark className="size-4 fill-sky-500/15 text-sky-600 transition-colors group-hover:fill-white group-hover:text-white" />
           <span>My Agenda</span>
-        </button>
+        </button> */}
 
         {/* Scroll Navigation */}
         {hasScrolled && (
