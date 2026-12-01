@@ -1,5 +1,5 @@
 
-export type TopicType = "Talk" | "Debate" | "Panel Discussion" |"E Poster Presentation" |"Oral Presentation";
+export type TopicType = "Talk" | "Debate" | "Panel Discussion" |"E Poster Presentation" |"Oral Presentation" | "Session Break";
 
 export interface TopicFaculty {
   _id: string;
@@ -49,6 +49,7 @@ export interface Topic {
   discussants: TopicReference<TopicFaculty>[];
   expertUserComments: TopicReference<TopicFaculty>[];
   expertComments: TopicReference<TopicFaculty>[];
+  expertInsights: TopicReference<TopicFaculty>[];
   createdAt: string;
   updatedAt: string;
 }
@@ -68,6 +69,7 @@ export interface TopicPayload {
   discussants: string[];
   expertUserComments: string[];
   expertComments: string[];
+  expertInsights: string[];
 }
 
 export type CreateTopicPayload = TopicPayload;
@@ -140,4 +142,5 @@ export interface TopicFormValues {
   discussants: string[];
   expertUserComments: string[];
   expertComments: string[];
+  expertInsights: string[];
 }

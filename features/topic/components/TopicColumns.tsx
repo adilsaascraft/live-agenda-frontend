@@ -334,6 +334,21 @@ export function createTopicColumns({
   ),
 },
 
+// Expert Insights
+{
+  id: "expertInsights",
+  header: () => (
+    <AssignmentHeader>Expert Insights</AssignmentHeader>
+  ),
+  size: 220,
+  minSize: 170,
+  maxSize: 300,
+  enableSorting: false,
+  cell: ({ row }) => (
+    <AssignmentCell faculty={row.original.expertInsights} />
+  ),
+},
+
     // Actions
     {
       id: "actions",

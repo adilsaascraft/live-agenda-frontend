@@ -71,7 +71,8 @@ type FacultyField =
   | "presentingCase"
   | "discussants"
   | "expertUserComments"
-  | "expertComments";
+  | "expertComments"
+  | "expertInsights";
 
 const FACULTY_FIELDS: {
   name: FacultyField;
@@ -132,6 +133,13 @@ const FACULTY_FIELDS: {
   label: "Expert Comments",
   addLabel: "Add Expert Comments",
   description: "Select experts providing comments.",
+},
+
+{
+  name: "expertInsights",
+  label: "Expert Insights",
+  addLabel: "Add Expert Insights",
+  description: "Select experts providing insights on this topic.",
 },
 ];
 
@@ -370,6 +378,7 @@ export function TopicForm({
       discussants: topic ? getIds(topic.discussants) : [],
       expertUserComments: topic ? getIds(topic.expertUserComments) : [],
       expertComments: topic ? getIds(topic.expertComments) : [],
+      expertInsights: topic ? getIds(topic.expertInsights) : [],
     });
 
     // When editing, show only the groups that already have members
@@ -408,6 +417,7 @@ export function TopicForm({
       discussants: values.discussants ?? [],
       expertUserComments: values.expertUserComments ?? [],
       expertComments: values.expertComments ?? [],
+      expertInsights: values.expertInsights ?? [],
     });
   };
 

@@ -183,6 +183,8 @@ export default function TopicsPage() {
       discussants: values.discussants ?? [],
       expertUserComments: values.expertUserComments ?? [],
       expertComments: values.expertComments ?? [],
+      expertInsights: values.expertInsights ?? [],
+      
     };
 
     try {

@@ -16,6 +16,7 @@ export const TOPIC_TYPES: TopicType[] = [
   "Panel Discussion",
   "E Poster Presentation",
   "Oral Presentation",
+  "Session Break"
 ];
 
 export const TOPIC_FORM_DEFAULTS: TopicFormValues = {
@@ -33,6 +34,7 @@ export const TOPIC_FORM_DEFAULTS: TopicFormValues = {
   discussants: [],
   expertUserComments: [],
   expertComments: [], // New field
+  expertInsights: [], // New field
 };
 
 export const TOPIC_SORT_OPTIONS = [
