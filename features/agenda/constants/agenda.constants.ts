@@ -77,6 +77,8 @@ export const PARTICIPANT_ROLE_ORDER: readonly ParticipantRole[] = [
   "presentingCase",
   "discussants",
   "expertUserComments",
+  "expertComments",
+  "expertInsights",
 ];
 
 export const PARTICIPANT_ROLE_LABELS: Record<
@@ -94,6 +96,14 @@ export const PARTICIPANT_ROLE_LABELS: Record<
     singular: "Expert User Comment",
     plural: "Expert User Comments",
   },
+  expertComments: {
+  singular: "Expert Comment",
+  plural: "Expert Comments",
+},
+expertInsights: {
+  singular: "Expert Insight",
+  plural: "Expert Insights",
+},
 };
 
 export const AGENDA_STATUS_LABELS: Record<AgendaStatus, string> = {

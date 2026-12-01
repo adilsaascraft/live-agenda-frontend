@@ -58,6 +58,24 @@ const TOPIC_TYPE_STYLES: Record<
     borderColor: colors.teal[200],
     color: colors.teal[800],
   },
+
+  "E Poster Presentation": {
+    backgroundColor: colors.orange[50],
+    borderColor: colors.orange[200],
+    color: colors.orange[800],
+  },
+
+  "Oral Presentation": {
+    backgroundColor: colors.purple[50],
+    borderColor: colors.purple[200],
+    color: colors.purple[800],
+  },
+
+  "Session Break": {
+    backgroundColor: colors.zinc[100],
+    borderColor: colors.zinc[300],
+    color: colors.zinc[700],
+  },
 };
 
 const DEFAULT_TOPIC_TYPE_STYLE = {
@@ -156,7 +174,7 @@ export const TopicCard = memo(function TopicCard({
         )}
       </div>
 
-      {/* Topic title */}
+      
 
       {/* Topic title */}
 <div className="mt-2.5 flex items-start gap-2">

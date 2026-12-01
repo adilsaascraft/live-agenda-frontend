@@ -6,6 +6,7 @@ import {
   BadgeCheck,
   ClipboardList,
   GraduationCap,
+  Lightbulb,
   MessageSquareQuote,
   MessagesSquare,
   Mic,
@@ -29,6 +30,8 @@ export const ROLE_ICONS: Record<ParticipantRole, LucideIcon> = {
   presentingCase: ClipboardList,
   discussants: MessagesSquare,
   expertUserComments: MessageSquareQuote,
+  expertComments: MessageSquareQuote,
+  expertInsights: Lightbulb,
 };
 
 /** Premium dark role-specific backgrounds across all topic cards. */
@@ -56,6 +59,13 @@ const ROLE_STYLES: Record<ParticipantRole, { backgroundColor: string }> = {
   },
   expertUserComments: {
     backgroundColor: colors.orange[900],
+  },
+
+    expertComments: {
+    backgroundColor: colors.orange[900],
+  },
+  expertInsights: {
+    backgroundColor: colors.cyan[900],
   },
 };
 

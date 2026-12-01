@@ -116,6 +116,8 @@ const POPULATED_PERSON_FIELDS = [
   "presentingCase",
   "discussants",
   "expertUserComments",
+   "expertComments",
+  "expertInsights",
 ] as const;
 
 function collectPeople(value: unknown, into: Map<string, AgendaPerson>): void {
@@ -243,15 +245,17 @@ function toTopic(
       : 0;
 
   const participants: Record<ParticipantRole, AgendaPerson[]> = {
-    faculty: toPersonList(raw.facultyId, directory),
-    moderator: toPersonList(raw.moderatorId, directory),
-    panelist: toPersonList(raw.panelistId, directory),
-    expertPanelist: toPersonList(raw.expertPanelistId, directory),
-    debaters: toPersonList(raw.debaters, directory),
-    presentingCase: toPersonList(raw.presentingCase, directory),
-    discussants: toPersonList(raw.discussants, directory),
-    expertUserComments: toPersonList(raw.expertUserComments, directory),
-  };
+  faculty: toPersonList(raw.facultyId, directory),
+  moderator: toPersonList(raw.moderatorId, directory),
+  panelist: toPersonList(raw.panelistId, directory),
+  expertPanelist: toPersonList(raw.expertPanelistId, directory),
+  debaters: toPersonList(raw.debaters, directory),
+  presentingCase: toPersonList(raw.presentingCase, directory),
+  discussants: toPersonList(raw.discussants, directory),
+  expertUserComments: toPersonList(raw.expertUserComments, directory),
+  expertComments: toPersonList(raw.expertComments, directory),
+  expertInsights: toPersonList(raw.expertInsights, directory),
+};
 
   const names = PARTICIPANT_ROLE_ORDER.flatMap((role) =>
     participants[role].map((p) => p.fullName),

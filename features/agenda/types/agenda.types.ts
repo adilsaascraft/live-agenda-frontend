@@ -58,6 +58,8 @@ export interface ApiTopic {
   presentingCase?: (ApiPerson | string)[];
   discussants?: (ApiPerson | string)[];
   expertUserComments?: (ApiPerson | string)[];
+  expertComments?: (ApiPerson | string)[];
+  expertInsights?: (ApiPerson | string)[];
   createdAt: string;
   updatedAt: string;
 }
@@ -82,7 +84,9 @@ export type ParticipantRole =
   | "debaters"
   | "presentingCase"
   | "discussants"
-  | "expertUserComments";
+  | "expertUserComments"
+  | "expertComments"
+  | "expertInsights";
 
 export interface AgendaPerson {
   id: string;
