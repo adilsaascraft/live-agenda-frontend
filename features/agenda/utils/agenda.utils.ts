@@ -64,21 +64,92 @@ export function normalizeSearchText(value: string): string {
     .trim();
 }
 
-function toPersonList(value: unknown): AgendaPerson[] {
+/** id → person, built from every populated person in the API response. */
+type PersonDirectory = ReadonlyMap<string, AgendaPerson>;
+
+const EMPTY_DIRECTORY: PersonDirectory = new Map();
+
+/**
+ * Accepts populated people ({ _id, fullName }) and, when a directory is
+ * supplied, bare id strings too — the newer role fields may arrive
+ * un-populated. An id that cannot be resolved is skipped (never shown as a
+ * raw id).
+ */
+function toPersonList(
+  value: unknown,
+  directory: PersonDirectory = EMPTY_DIRECTORY,
+): AgendaPerson[] {
   if (!Array.isArray(value)) return [];
   const seen = new Set<string>();
   const people: AgendaPerson[] = [];
 
   for (const item of value) {
-    if (!item || typeof item !== "object") continue;
-    const record = item as Record<string, unknown>;
-    const id = cleanString(record._id);
-    const fullName = cleanString(record.fullName);
+    let id = "";
+    let fullName = "";
+
+    if (typeof item === "string") {
+      const known = directory.get(item.trim());
+      if (!known) continue;
+      id = known.id;
+      fullName = known.fullName;
+    } else if (item && typeof item === "object") {
+      const record = item as Record<string, unknown>;
+      id = cleanString(record._id);
+      fullName = cleanString(record.fullName);
+    } else {
+      continue;
+    }
+
     if (!id || !fullName || seen.has(id)) continue;
     seen.add(id);
     people.push({ id, fullName });
   }
   return people;
+}
+
+const POPULATED_PERSON_FIELDS = [
+  "facultyId",
+  "moderatorId",
+  "panelistId",
+  "expertPanelistId",
+  "debaters",
+  "presentingCase",
+  "discussants",
+  "expertUserComments",
+] as const;
+
+function collectPeople(value: unknown, into: Map<string, AgendaPerson>): void {
+  if (!Array.isArray(value)) return;
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as Record<string, unknown>;
+    const id = cleanString(record._id);
+    const fullName = cleanString(record.fullName);
+    if (id && fullName && !into.has(id)) into.set(id, { id, fullName });
+  }
+}
+
+/** Every person that is populated anywhere in the response, keyed by id. */
+function buildPersonDirectory(rawTopics: readonly ApiTopic[]): PersonDirectory {
+  const directory = new Map<string, AgendaPerson>();
+
+  for (const raw of rawTopics) {
+    if (!raw || typeof raw !== "object") continue;
+    const record = raw as unknown as Record<string, unknown>;
+
+    for (const field of POPULATED_PERSON_FIELDS) {
+      collectPeople(record[field], directory);
+    }
+
+    const session = raw.sessionId;
+    if (session && typeof session === "object") {
+      collectPeople(session.chairperson, directory);
+      if (session.trackId && typeof session.trackId === "object") {
+        collectPeople(session.trackId.trackLeaderIds, directory);
+      }
+    }
+  }
+  return directory;
 }
 
 function toRef(value: unknown, nameKey: "hallName" | "trackName"): AgendaRef | null {
@@ -144,7 +215,12 @@ function toSession(raw: ApiTopic["sessionId"]): AgendaSession | null {
   };
 }
 
-function toTopic(raw: ApiTopic, id: string, session: AgendaSession): AgendaTopic {
+function toTopic(
+  raw: ApiTopic,
+  id: string,
+  session: AgendaSession,
+  directory: PersonDirectory,
+): AgendaTopic {
   const name = cleanString(raw.topicName) || "Untitled topic";
   const type = cleanString(raw.topicType);
   const startTime = cleanString(raw.startTime);
@@ -167,10 +243,14 @@ function toTopic(raw: ApiTopic, id: string, session: AgendaSession): AgendaTopic
       : 0;
 
   const participants: Record<ParticipantRole, AgendaPerson[]> = {
-    faculty: toPersonList(raw.facultyId),
-    moderator: toPersonList(raw.moderatorId),
-    panelist: toPersonList(raw.panelistId),
-    expertPanelist: toPersonList(raw.expertPanelistId),
+    faculty: toPersonList(raw.facultyId, directory),
+    moderator: toPersonList(raw.moderatorId, directory),
+    panelist: toPersonList(raw.panelistId, directory),
+    expertPanelist: toPersonList(raw.expertPanelistId, directory),
+    debaters: toPersonList(raw.debaters, directory),
+    presentingCase: toPersonList(raw.presentingCase, directory),
+    discussants: toPersonList(raw.discussants, directory),
+    expertUserComments: toPersonList(raw.expertUserComments, directory),
   };
 
   const names = PARTICIPANT_ROLE_ORDER.flatMap((role) =>
@@ -203,8 +283,26 @@ function compareTopics(a: AgendaTopic, b: AgendaTopic): number {
   return diff !== 0 ? diff : collator.compare(a.name, b.name);
 }
 
+/** Hall A → Hall B → … (natural, case-insensitive). Sessions without a hall go last. */
+function compareHalls(a: AgendaRef | null, b: AgendaRef | null): number {
+  if (a && b) {
+    const byName = collator.compare(a.name, b.name);
+    if (byName !== 0) return byName;
+    // Same name, different hall record: keep each hall's sessions together.
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  }
+  if (a) return -1;
+  if (b) return 1;
+  return 0;
+}
+
+/** Date → hall (alphabetical) → session start time → name. */
 function compareSessions(a: AgendaSession, b: AgendaSession): number {
   if (a.dateKey !== b.dateKey) return a.dateKey < b.dateKey ? -1 : 1;
+
+  const hallDiff = compareHalls(a.hall, b.hall);
+  if (hallDiff !== 0) return hallDiff;
+
   const diff = (a.startMinutes ?? MAX_MINUTES) - (b.startMinutes ?? MAX_MINUTES);
   return diff !== 0 ? diff : collator.compare(a.name, b.name);
 }
@@ -217,6 +315,7 @@ function compareSessions(a: AgendaSession, b: AgendaSession): number {
 export function buildAgendaModel(rawTopics: readonly ApiTopic[]): AgendaModel {
   const sessionMap = new Map<string, AgendaSession>();
   const seenTopicIds = new Set<string>();
+  const directory = buildPersonDirectory(rawTopics);
   let skippedTopicCount = 0;
 
   for (const raw of rawTopics) {
@@ -248,7 +347,7 @@ export function buildAgendaModel(rawTopics: readonly ApiTopic[]): AgendaModel {
     }
 
     seenTopicIds.add(topicId);
-    session.topics.push(toTopic(raw, topicId, session));
+    session.topics.push(toTopic(raw, topicId, session, directory));
   }
 
   const sessions = [...sessionMap.values()].sort(compareSessions);

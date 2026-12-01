@@ -1,8 +1,10 @@
 "use client";
 
 import { memo, useEffect, useMemo, useState } from "react";
+import { MapPin } from "lucide-react";
 
-import type { FilteredSession } from "../types/agenda.types";
+import type { AgendaRef, FilteredSession } from "../types/agenda.types";
+import { colors } from "@/lib/constants/colors";
 import { formatDate } from "@/features/dashboard/dashboard.utils";
 import { getSessionElementId, getTopicElementId } from "../utils/agenda.utils";
 import { AGENDA_REVEAL_EVENT } from "../hooks/useSpeakerNavigation";
@@ -20,35 +22,70 @@ interface AgendaScheduleProps {
   filtered: readonly FilteredSession[];
 }
 
-interface DateGroup {
-  dateKey: string;
-  sessionDate: string;
+interface HallGroup {
+  key: string;
+  hall: AgendaRef | null;
   sessions: FilteredSession[];
 }
 
-/** Groups sessions by calendar day only for the "Day N" heading. */
-function groupSessionsByDate(
+interface DateGroup {
+  dateKey: string;
+  sessionDate: string;
+  halls: HallGroup[];
+}
+
+/**
+ * Day → hall → sessions. `filtered` is already ordered by the model
+ * (date → hall A–Z → start time), so grouping only has to bucket consecutive
+ * items; the order inside every bucket is preserved.
+ */
+function groupSessionsByDateAndHall(
   filtered: readonly FilteredSession[],
 ): DateGroup[] {
   const dateMap = new Map<string, DateGroup>();
 
   for (const item of filtered) {
     const { session } = item;
-    let group = dateMap.get(session.dateKey);
+    let day = dateMap.get(session.dateKey);
 
-    if (!group) {
-      group = {
+    if (!day) {
+      day = {
         dateKey: session.dateKey,
         sessionDate: session.sessionDate,
-        sessions: [],
+        halls: [],
       };
-      dateMap.set(session.dateKey, group);
+      dateMap.set(session.dateKey, day);
     }
 
-    group.sessions.push(item);
+    const hallKey = session.hall?.id ?? "no-hall";
+    let hallGroup = day.halls.find((group) => group.key === hallKey);
+
+    if (!hallGroup) {
+      hallGroup = { key: hallKey, hall: session.hall, sessions: [] };
+      day.halls.push(hallGroup);
+    }
+
+    hallGroup.sessions.push(item);
   }
 
   return Array.from(dateMap.values());
+}
+
+/** Hall name pill shown on the right of each day / hall row. */
+function HallBadge({ hall }: { hall: AgendaRef | null }) {
+  return (
+    <span
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm font-semibold"
+      style={{
+        backgroundColor: colors.orange[50],
+        borderColor: colors.orange[200],
+        color: colors.orange[900],
+      }}
+    >
+      <MapPin className="size-4 shrink-0" aria-hidden="true" />
+      {hall ? hall.name : "Hall not assigned"}
+    </span>
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -143,7 +180,7 @@ export const AgendaSchedule = memo(function AgendaSchedule({
   filtered,
 }: AgendaScheduleProps) {
   const groupedSessions = useMemo(
-    () => groupSessionsByDate(filtered),
+    () => groupSessionsByDateAndHall(filtered),
     [filtered],
   );
 
@@ -159,12 +196,28 @@ export const AgendaSchedule = memo(function AgendaSchedule({
           data-agenda-date-section
           className="space-y-5"
         >
-          <h2 className="text-base font-bold tracking-tight text-rose-900 sm:text-lg">
-            Day {dateIndex + 1} : {formatDate(dateGroup.sessionDate)}
-          </h2>
+          {dateGroup.halls.map((hallGroup, hallIndex) => (
+            <div key={hallGroup.key} className="space-y-5">
+              {/* Day title on the left (first hall only) · hall name on the right */}
+              <div className="flex items-center gap-3">
+                {hallIndex === 0 && (
+                  <h2 className="text-base font-bold tracking-tight text-rose-900 sm:text-lg">
+                    Day {dateIndex + 1} : {formatDate(dateGroup.sessionDate)}
+                  </h2>
+                )}
 
-          {dateGroup.sessions.map((item) => (
-            <SessionAccordion key={item.session.id} item={item} />
+                <div
+                  className="h-px min-w-4 flex-1 bg-zinc-200"
+                  aria-hidden="true"
+                />
+
+                <HallBadge hall={hallGroup.hall} />
+              </div>
+
+              {hallGroup.sessions.map((item) => (
+                <SessionAccordion key={item.session.id} item={item} />
+              ))}
+            </div>
           ))}
         </section>
       ))}

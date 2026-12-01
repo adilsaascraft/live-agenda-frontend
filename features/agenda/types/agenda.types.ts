@@ -49,6 +49,15 @@ export interface ApiTopic {
   moderatorId: ApiPerson[];
   panelistId: ApiPerson[];
   expertPanelistId: ApiPerson[];
+  /**
+   * Newer role fields. Older records omit them entirely, and the API may send
+   * bare id strings instead of populated people, so every entry is tolerated
+   * as either shape and resolved by the normaliser.
+   */
+  debaters?: (ApiPerson | string)[];
+  presentingCase?: (ApiPerson | string)[];
+  discussants?: (ApiPerson | string)[];
+  expertUserComments?: (ApiPerson | string)[];
   createdAt: string;
   updatedAt: string;
 }
@@ -69,7 +78,11 @@ export type ParticipantRole =
   | "faculty"
   | "moderator"
   | "panelist"
-  | "expertPanelist";
+  | "expertPanelist"
+  | "debaters"
+  | "presentingCase"
+  | "discussants"
+  | "expertUserComments";
 
 export interface AgendaPerson {
   id: string;
@@ -204,7 +217,7 @@ export interface AgendaTimeSlot {
 /* -------------------------------- model ----------------------------------- */
 
 export interface AgendaModel {
-  /** Unique sessions, sorted by date → start time → name. */
+  /** Unique sessions, sorted by date → hall (A–Z) → start time → name. */
   sessions: AgendaSession[];
   topicIndex: ReadonlyMap<string, AgendaTopicLookup>;
   speakers: AgendaSpeaker[];

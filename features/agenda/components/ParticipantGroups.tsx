@@ -4,8 +4,12 @@
 import { useMemo } from "react";
 import {
   BadgeCheck,
+  ClipboardList,
   GraduationCap,
+  MessageSquareQuote,
+  MessagesSquare,
   Mic,
+  Scale,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -21,6 +25,10 @@ export const ROLE_ICONS: Record<ParticipantRole, LucideIcon> = {
   moderator: Mic,
   panelist: Users,
   expertPanelist: BadgeCheck,
+  debaters: Scale,
+  presentingCase: ClipboardList,
+  discussants: MessagesSquare,
+  expertUserComments: MessageSquareQuote,
 };
 
 /** Premium dark role-specific backgrounds across all topic cards. */
@@ -36,6 +44,18 @@ const ROLE_STYLES: Record<ParticipantRole, { backgroundColor: string }> = {
   },
   expertPanelist: {
     backgroundColor: colors.lime[900],
+  },
+  debaters: {
+    backgroundColor: colors.purple[900],
+  },
+  presentingCase: {
+    backgroundColor: colors.teal[900],
+  },
+  discussants: {
+    backgroundColor: colors.indigo[900],
+  },
+  expertUserComments: {
+    backgroundColor: colors.orange[900],
   },
 };
 

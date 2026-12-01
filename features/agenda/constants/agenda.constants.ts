@@ -42,7 +42,7 @@ export const SPEAKER_HIGHLIGHT_MS = 60_000;
 
 export const AGENDA_TABS = [
   { value: "schedule", label: "Agenda Schedule" },
-  { value: "speakers", label: "Speakers" },
+  { value: "speakers", label: "Faculty" },
 ] as const;
 
 export type AgendaTabValue = (typeof AGENDA_TABS)[number]["value"];
@@ -73,6 +73,10 @@ export const PARTICIPANT_ROLE_ORDER: readonly ParticipantRole[] = [
   "moderator",
   "panelist",
   "expertPanelist",
+  "debaters",
+  "presentingCase",
+  "discussants",
+  "expertUserComments",
 ];
 
 export const PARTICIPANT_ROLE_LABELS: Record<
@@ -83,6 +87,13 @@ export const PARTICIPANT_ROLE_LABELS: Record<
   moderator: { singular: "Moderator", plural: "Moderators" },
   panelist: { singular: "Panelist", plural: "Panelists" },
   expertPanelist: { singular: "Expert Panelist", plural: "Expert Panelists" },
+  debaters: { singular: "Debater", plural: "Debaters" },
+  presentingCase: { singular: "Presenting Case", plural: "Presenting Case" },
+  discussants: { singular: "Discussant", plural: "Discussants" },
+  expertUserComments: {
+    singular: "Expert User Comment",
+    plural: "Expert User Comments",
+  },
 };
 
 export const AGENDA_STATUS_LABELS: Record<AgendaStatus, string> = {
