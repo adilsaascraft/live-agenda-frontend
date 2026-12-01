@@ -495,29 +495,31 @@ if (!model) {
 </div> */}
 
           <div className="mt-6 space-y-5">
-            <AgendaTabs
-              value={tab}
-              onValueChange={handleTabChange}
-            />
+  <div className="flex justify-center">
+    <AgendaTabs
+      value={tab}
+      onValueChange={handleTabChange}
+    />
+  </div>
 
-            <div
-              role="tabpanel"
-              id={getPanelId(tab)}
-              aria-labelledby={getTabId(tab)}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={`${tab}-${isLoading ? "loading" : model ? "ready" : "error"}`}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.18 }}
-                >
-                  {content}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
+  <div
+    role="tabpanel"
+    id={getPanelId(tab)}
+    aria-labelledby={getTabId(tab)}
+  >
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={`${tab}-${isLoading ? "loading" : model ? "ready" : "error"}`}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -4 }}
+        transition={{ duration: 0.18 }}
+      >
+        {content}
+      </motion.div>
+    </AnimatePresence>
+  </div>
+</div>
         </main>
 
         <AnimatePresence>
