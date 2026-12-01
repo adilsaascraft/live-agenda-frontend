@@ -182,6 +182,7 @@ export default function TopicsPage() {
       presentingCase: values.presentingCase ?? [],
       discussants: values.discussants ?? [],
       expertUserComments: values.expertUserComments ?? [],
+      expertComments: values.expertComments ?? [],
     };
 
     try {
