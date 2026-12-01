@@ -32,6 +32,7 @@ export const TOPIC_FORM_DEFAULTS: TopicFormValues = {
   presentingCase: [],
   discussants: [],
   expertUserComments: [],
+  expertComments: [], // New field
 };
 
 export const TOPIC_SORT_OPTIONS = [

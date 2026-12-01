@@ -73,20 +73,22 @@ export function AgendaTabs({ value, onValueChange }: AgendaTabsProps) {
 
         return (
           <button
-            key={tab.value}
-            ref={(element) => {
-              buttons.current[tab.value] = element;
-            }}
-            type="button"
-            role="tab"
-            id={getTabId(tab.value)}
-            aria-selected={selected}
-            aria-controls={getPanelId(tab.value)}
-            tabIndex={selected ? 0 : -1}
-            onClick={() => onValueChange(tab.value)}
-            onKeyDown={(event) => handleKeyDown(event, index)}
-            className="relative flex min-h-12 flex-1 items-center justify-center gap-2.5 rounded-lg px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-w-40 sm:flex-none sm:px-8"
-          >
+  key={tab.value}
+  ref={(element) => {
+    buttons.current[tab.value] = element;
+  }}
+  type="button"
+  role="tab"
+  id={getTabId(tab.value)}
+  aria-selected={selected}
+  aria-controls={getPanelId(tab.value)}
+  tabIndex={selected ? 0 : -1}
+  onClick={() => onValueChange(tab.value)}
+  onKeyDown={(event) => handleKeyDown(event, index)}
+  className={`relative flex min-h-12 flex-1 items-center justify-center gap-2.5 rounded-lg px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-w-40 sm:flex-none sm:px-8 ${
+    !selected ? "bg-rose-100 hover:bg-rose-200" : ""
+  }`}
+>
             {selected && (
               <motion.span
                 layoutId="agenda-tab-indicator"
@@ -104,7 +106,7 @@ export function AgendaTabs({ value, onValueChange }: AgendaTabsProps) {
               className={
                 selected
                   ? "relative z-10 flex items-center gap-2.5 text-white"
-                  : "relative z-10 flex items-center gap-2.5 text-muted-foreground transition-colors hover:text-foreground"
+                  : "relative z-10 flex items-center gap-2.5 text-rose-700 transition-colors"
               }
             >
               <Icon className="size-4" aria-hidden="true" />

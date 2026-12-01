@@ -78,14 +78,14 @@ export function ParticipantGroups({
 <dl className="mt-3 space-y-2.5">
   {groups.map((group) => {
     const Icon = ROLE_ICONS[group.role];
-    const roleStyle = ROLE_STYLES[group.role];
+    // const roleStyle = ROLE_STYLES[group.role];
 
     return (
       <div
         key={group.role}
         className="flex flex-wrap items-center gap-2"
       >
-        <dt className="flex shrink-0 items-center gap-1.5 text-sm font-bold text-zinc-900">
+        <dt className="flex shrink-0 items-center gap-1.5 text-lg font-bold text-zinc-900">
           <Icon className="size-4" aria-hidden="true" />
           {group.label}:
         </dt>
@@ -94,11 +94,11 @@ export function ParticipantGroups({
           {group.people.map((person) => (
             <span
               key={person.id}
-              className="rounded-lg border border-zinc-200 px-3 py-2 text-sm font-bold shadow-sm"
-              style={{
-                ...roleStyle,
-                color: colors.zinc[50],
-              }}
+              className="px-3 py-2 text-sm font-bold"
+              // style={{
+              //   ...roleStyle,
+              //   color: colors.zinc[50],
+              // }}
             >
               <PersonChip
                 person={person}

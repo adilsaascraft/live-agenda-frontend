@@ -66,8 +66,8 @@ const highlighted =
           : { duration: 0.2 }
       }
       className={cx(
-        "inline-flex max-w-full items-center gap-1.5 rounded-md px-1 py-0.5 text-sm font-semibold",
-        highlighted ? "text-amber-300" : "text-white",
+        "inline-flex max-w-full items-center gap-1.5 px-1 py-0.5 text-sm font-bold",
+        highlighted ? "text-amber-300" : "text-[#831843]",
       )}
     >
       <Icon className="size-4 shrink-0" aria-hidden="true" />

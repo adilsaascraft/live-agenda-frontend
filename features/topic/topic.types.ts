@@ -48,6 +48,7 @@ export interface Topic {
   presentingCase: TopicReference<TopicFaculty>[];
   discussants: TopicReference<TopicFaculty>[];
   expertUserComments: TopicReference<TopicFaculty>[];
+  expertComments: TopicReference<TopicFaculty>[];
   createdAt: string;
   updatedAt: string;
 }
@@ -66,6 +67,7 @@ export interface TopicPayload {
   presentingCase: string[];
   discussants: string[];
   expertUserComments: string[];
+  expertComments: string[];
 }
 
 export type CreateTopicPayload = TopicPayload;
@@ -137,4 +139,5 @@ export interface TopicFormValues {
   presentingCase: string[];
   discussants: string[];
   expertUserComments: string[];
+  expertComments: string[];
 }

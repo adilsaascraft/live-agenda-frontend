@@ -319,6 +319,21 @@ export function createTopicColumns({
       ),
     },
 
+    // Expert Comments
+{
+  id: "expertComments",
+  header: () => (
+    <AssignmentHeader>Expert Comments</AssignmentHeader>
+  ),
+  size: 220,
+  minSize: 170,
+  maxSize: 300,
+  enableSorting: false,
+  cell: ({ row }) => (
+    <AssignmentCell faculty={row.original.expertComments} />
+  ),
+},
+
     // Actions
     {
       id: "actions",

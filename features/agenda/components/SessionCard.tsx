@@ -176,7 +176,7 @@ export const SessionCard = memo(function SessionCard({
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     className="shrink-0 text-lg font-bold"
-                    style={{ color: colors.zinc[900] }}
+                    // style={{ color: colors.zinc[900] }}
                   >
                     {session.trackLeaders.length > 1
                       ? "Track Leaders:"
@@ -187,11 +187,11 @@ export const SessionCard = memo(function SessionCard({
                     {session.trackLeaders.map((person) => (
                       <li
                         key={person.id}
-                        className="rounded-lg border border-zinc-200 px-3 py-2 text-sm font-bold shadow-sm"
-                        style={{
-                          backgroundColor: colors.navy[900],
-                          color: colors.zinc[50],
-                        }}
+                        className="px-3 py-2 text-sm font-bold"
+                        // style={{
+                        //   backgroundColor: colors.navy[900],
+                        //   color: colors.zinc[50],
+                        // }}
                       >
                         <PersonChip
                           person={person}
@@ -210,13 +210,13 @@ export const SessionCard = memo(function SessionCard({
         {/* Divider + Chairpersons */}
         <div
           className="space-y-3 border-t px-3 py-3 pl-5 sm:px-4 sm:pl-6"
-          style={{ borderColor: colors.orange[200] }}
+          style={{ borderColor: colors.rose[100] }}
         >
           {session.chairpersons.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className="shrink-0 text-lg font-bold"
-                style={{ color: colors.zinc[900] }}
+                // style={{ color: colors.zinc[900] }}
               >
                 {session.chairpersons.length > 1
                   ? "Chairpersons:"
@@ -228,11 +228,11 @@ export const SessionCard = memo(function SessionCard({
                 {session.chairpersons.map((person) => (
                   <li
                     key={person.id}
-                    className="rounded-lg border border-zinc-200 px-3 py-2 text-sm font-bold shadow-sm"
-                    style={{
-                      backgroundColor: colors.navy[900],
-                      color: colors.zinc[50],
-                    }}
+                    className="px-3 py-2 text-sm font-bold"
+                    // style={{
+                    //   backgroundColor: colors.navy[900],
+                    //   color: colors.zinc[50],
+                    // }}
                   >
                     <PersonChip
                       person={person}

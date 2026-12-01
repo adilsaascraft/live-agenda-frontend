@@ -36,6 +36,9 @@ export const topicSchema = z.object({
   presentingCase: z.array(z.string()),
   discussants: z.array(z.string()),
   expertUserComments: z.array(z.string()),
+
+  // one new field is added 
+  expertComments: z.array(z.string()),
 });
 
 export type TopicFormValues = z.infer<typeof topicSchema>;
