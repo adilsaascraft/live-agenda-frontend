@@ -32,7 +32,7 @@ export function AgendaHeader() {
   : "2026";
 
 const [displayYear, setDisplayYear] = useState(
-  eventYear === "2026" ? "2025" : eventYear
+  eventYear === "2026" ? "2026" : eventYear
 );
 
 useEffect(() => {
